@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en" class="dark">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="DOTFLEX.UI – AI-Powered Digital Identity Studio. Generate premium brand names, logos, business cards and UI code instantly." />
+    <title>DOTFLEX.UI – AI-Powered Digital Identity Studio</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Outfit:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  </head>
+  <body>
+    <script>
+      window.addEventListener('error', function(event) {
+        const errorDiv = document.createElement('div');
+        errorDiv.style.position = 'fixed';
+        errorDiv.style.top = '0';
+        errorDiv.style.left = '0';
+        errorDiv.style.width = '100%';
+        errorDiv.style.height = '100%';
+        errorDiv.style.backgroundColor = 'rgba(10, 10, 15, 0.98)';
+        errorDiv.style.color = '#ff6b6b';
+        errorDiv.style.fontFamily = 'monospace';
+        errorDiv.style.padding = '30px';
+        errorDiv.style.zIndex = '999999';
+        errorDiv.style.overflow = 'auto';
+        errorDiv.style.whiteSpace = 'pre-wrap';
+        errorDiv.style.fontSize = '14px';
+        errorDiv.style.lineHeight = '1.5';
+        errorDiv.innerHTML = '<h1 style="color:#ff6b6b;font-size:24px;margin-bottom:10px;">Runtime Error Detected</h1><p style="font-weight:bold;margin-bottom:20px;">' + event.message + '</p><pre style="background:rgba(255,255,255,0.05);padding:15px;border-radius:8px;">' + (event.error ? event.error.stack : '') + '</pre>';
+        document.body.appendChild(errorDiv);
+      });
+      window.addEventListener('unhandledrejection', function(event) {
+        const errorDiv = document.createElement('div');
+        errorDiv.style.position = 'fixed';
+        errorDiv.style.top = '0';
+        errorDiv.style.left = '0';
+        errorDiv.style.width = '100%';
+        errorDiv.style.height = '100%';
+        errorDiv.style.backgroundColor = 'rgba(10, 10, 15, 0.98)';
+        errorDiv.style.color = '#ff6b6b';
+        errorDiv.style.fontFamily = 'monospace';
+        errorDiv.style.padding = '30px';
+        errorDiv.style.zIndex = '999999';
+        errorDiv.style.overflow = 'auto';
+        errorDiv.style.whiteSpace = 'pre-wrap';
+        errorDiv.style.fontSize = '14px';
+        errorDiv.style.lineHeight = '1.5';
+        errorDiv.innerHTML = '<h1 style="color:#ff6b6b;font-size:24px;margin-bottom:10px;">Unhandled Promise Rejection</h1><p style="font-weight:bold;margin-bottom:20px;">' + event.reason + '</p>';
+        document.body.appendChild(errorDiv);
+      });
+    </script>
+    <div id="root"></div>
+    <div id="modal-root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>

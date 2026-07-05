@@ -1,0 +1,7 @@
+ConfigurationError: No configuration provided for /Users/skmishra19/Downloads/style.css
+    at getConfigForFile (file:///Users/skmishra19/.npm/_npx/69cd2ba96dd4b8d2/node_modules/stylelint/lib/getConfigForFile.mjs:80:9)
+    at async isPathIgnored (file:///Users/skmishra19/.npm/_npx/69cd2ba96dd4b8d2/node_modules/stylelint/lib/isPathIgnored.mjs:23:17)
+    at async lintSource (file:///Users/skmishra19/.npm/_npx/69cd2ba96dd4b8d2/node_modules/stylelint/lib/lintSource.mjs:50:20)
+    at async file:///Users/skmishra19/.npm/_npx/69cd2ba96dd4b8d2/node_modules/stylelint/lib/standalone.mjs:266:27
+    at async Promise.all (index 0)
+    at async standalone (file:///Users/skmishra19/.npm/_npx/69cd2ba96dd4b8d2/node_modules/stylelint/lib/standalone.mjs:317:22)

@@ -1,0 +1,17 @@
+{
+  "version": 2,
+  "builds": [{
+    "src": "next.config.ts",
+    "use": "@vercel/next"
+  }],
+  "routes": [{
+    "src": "/(.*)",
+    "dest": "/$1",
+    "headers": {
+      "Cache-Control": "public, max-age=0, s-maxage=31536000, immutable"
+    }
+  }],
+  "images": {
+    "domains": ["*"]
+  }
+}
