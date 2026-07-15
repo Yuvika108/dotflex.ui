@@ -50,6 +50,29 @@
         errorDiv.innerHTML = '<h1 style="color:#ff6b6b;font-size:24px;margin-bottom:10px;">Unhandled Promise Rejection</h1><p style="font-weight:bold;margin-bottom:20px;">' + event.reason + '</p>';
         document.body.appendChild(errorDiv);
       });
+      const originalConsoleError = console.error;
+      console.error = function(...args) {
+        originalConsoleError.apply(console, args);
+        if (typeof args[0] === 'string' && args[0].includes('Warning:')) return; // Ignore React warnings
+        const errorDiv = document.createElement('div');
+        errorDiv.style.position = 'fixed';
+        errorDiv.style.top = '0';
+        errorDiv.style.left = '0';
+        errorDiv.style.width = '100%';
+        errorDiv.style.height = '100%';
+        errorDiv.style.backgroundColor = 'rgba(10, 10, 15, 0.98)';
+        errorDiv.style.color = '#ff6b6b';
+        errorDiv.style.fontFamily = 'monospace';
+        errorDiv.style.padding = '30px';
+        errorDiv.style.zIndex = '999999';
+        errorDiv.style.overflow = 'auto';
+        errorDiv.style.whiteSpace = 'pre-wrap';
+        errorDiv.style.fontSize = '14px';
+        errorDiv.style.lineHeight = '1.5';
+        const msg = args.map(a => (a instanceof Error ? a.stack || a.message : String(a))).join(' ');
+        errorDiv.innerHTML = '<h1 style="color:#ff6b6b;font-size:24px;margin-bottom:10px;">React Console Error Detected</h1><pre style="font-weight:bold;margin-bottom:20px;">' + msg + '</pre>';
+        document.body.appendChild(errorDiv);
+      };
     </script>
     <div id="root"></div>
     <div id="modal-root"></div>
